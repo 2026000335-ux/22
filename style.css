@@ -1,0 +1,291 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #000;
+  background: #fff;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ---------- 1. HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 820px;
+  background: #e9ecef url("img/img4.png") left bottom / cover no-repeat;
+  overflow: hidden;
+}
+.hero-inner {
+  position: absolute;
+  left: 45%;
+  right: 3%;
+  top: 14%;
+}
+.hero h1 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 7vw, 86px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.born {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: clamp(18px, 2vw, 30px);
+}
+.born .line { flex: 1; height: 1px; background: #000; }
+.intro {
+  margin-top: 5vw;
+  margin-left: 6%;
+  font-size: clamp(15px, 1.7vw, 26px);
+  line-height: 1.4;
+}
+
+/* ---------- 2. ALBUM ---------- */
+.album {
+  background: linear-gradient(90deg, #e3e3e3 0%, #e0e0e0 55%, #8c8c8c 100%);
+  height: 818px;
+  overflow: hidden;
+}
+.album-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+.album-left {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  width: 30%;
+}
+
+.album-left img {
+  width: 100%;
+  filter: drop-shadow(0 28px 22px rgba(0, 0, 0, 0.4));
+}
+.album-left p {
+  margin-top: 4%;
+  padding-left: 4%;
+  font-size: clamp(14px, 1.6vw, 24px);
+  font-weight: 400;
+}
+.album-right {
+  position: absolute;
+  right: 0;
+  top: 10%;
+  height: 80%;
+}
+.album-right img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.album-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+.album-center {
+  position: absolute;
+  left: 46%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  text-align: center;
+  z-index: 2;
+}
+.album-center h3 {
+  font-size: clamp(20px, 2.2vw, 34px);
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+.album-center ul { list-style: none; }
+.album-center li {
+  padding: 18px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.35);
+  font-size: clamp(16px, 1.7vw, 26px);
+  line-height: 1.4;
+}
+.album-center li strong {
+  display: block;
+  font-size: clamp(12px, 1.1vw, 17px);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+/* ---------- 3. LIVE ---------- */
+.live {
+  background: linear-gradient(180deg, #fff 0%, #8a8a8a 100%);
+  padding: 4% 0;
+  overflow: hidden;
+}
+.live-frame {
+  position: relative;
+  width: 74%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.live-frame img {
+  width: 100%;
+  transition: transform 0.8s ease;
+}
+.live-frame:hover img {
+  transform: scale(1.04);
+}
+.live-title {
+  position: absolute;
+  left: 3%;
+  bottom: -0.08em;
+  font-size: clamp(70px, 15vw, 220px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+/* 스크롤 등장 효과 */
+.live img {
+  width: 74%;
+  margin: 0 auto;
+}
+
+/* ---------- 4. INTERVIEW ---------- */
+.interview {
+  background: #f4f3ee;
+  min-height: 820px;
+}
+.interview-inner {
+  position: relative;
+  max-width: 1440px;
+  min-height: 820px;
+  margin: 0 auto;
+}
+.interview .text {
+  position: absolute;
+  left: 7%;
+  top: 8%;
+  width: 40%;
+  font-size: clamp(16px, 1.9vw, 28px);
+  line-height: 1.4;
+}
+.interview h2 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 700;
+  margin-bottom: 4%;
+}
+.interview .text p { margin-bottom: 8%; }
+
+.pic {
+  position: absolute;
+  background: #f4f3ee;
+  border: 1.5px solid #7a4a1d;
+  padding: 10px;
+}
+.pic img { width: 100%; }
+.pokzook { right: 4%; top: 4%; width: 26%; }
+.marie { left: 42%; top: 36%; width: 25%; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 760px) {
+  .hero { min-height: 640px; }
+  .hero-inner { left: 6%; top: 8%; }
+  .intro { margin-left: 0; }
+  .album { height: auto; padding: 40px 0; }
+  .album-inner { display: flex; flex-direction: column; gap: 24px; height: auto; }
+  .album-left, .album-right { position: static; width: 90%; margin: 0 auto; }
+  .live img { width: 92%; }
+  .interview-inner { min-height: auto; padding: 40px 6%; }
+  .interview .text, .pic { position: static; width: 100%; margin-bottom: 24px; }
+}
+
+/* ---------- NAV ---------- */
+html { scroll-behavior: smooth; }
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4%;
+  background: rgba(255, 255, 255, 0.6);
+}
+.nav a {
+  color: #000;
+  text-decoration: none;
+}
+.nav .logo {
+  font-weight: 900;
+  font-size: clamp(14px, 1.3vw, 18px);
+  letter-spacing: -0.02em;
+}
+.nav nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 44px);
+}
+.nav nav a {
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.nav nav a:hover {
+  opacity: 1;
+}
+/* ---------- 잡지 사진 효과 ---------- */
+.pic {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+.pokzook { transform: rotate(2.5deg); }
+.marie   { transform: rotate(-2.5deg); }
+
+.pic:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 4%;
+  background: #111;
+  color: #fff;
+}
+.footer-logo {
+  font-weight: 900;
+  font-size: clamp(14px, 1.4vw, 20px);
+  letter-spacing: -0.02em;
+}
+.to-top {
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.to-top:hover { opacity: 1; }
+
+/* 모바일에서는 사진 기울기 끄기 */
+@media (max-width: 760px) {
+  .pokzook, .marie { transform: none; }
+  .pic:hover { transform: none; }
+}
